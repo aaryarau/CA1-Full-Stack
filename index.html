@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Responsive Flex Layout</title>
+    <style>
+        body, html {
+            height: 100%;
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+        .container {
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            width: 100vw;
+        }
+        .header {
+            display: flex;
+            gap: 1rem;
+            padding: 1rem;
+        }
+        .header .block {
+            flex: 1;
+            background: #4a90e2;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 80px;
+            border-radius: 8px;
+        }
+        .main-block {
+            background: darkgoldenrod;
+            color: #fff;
+            margin: 1rem;
+            height: 300px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+        .three-blocks {
+            display: flex;
+            gap: 1rem;
+            padding: 1rem;
+        }
+        .three-blocks .block {
+            flex: 1;
+            background: lightgreen;
+            color: #fff;
+            height: 150px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .footer {
+            display: flex;
+            gap: 1rem;
+            padding: 1rem;
+        }
+        .footer .block {
+            flex: 1;
+            background: red;
+            color: #fff;
+            height: 120px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 900px) {
+            .header, .three-blocks, .footer {
+                gap: 0.5rem;
+            }
+            .main-block {
+                height: 100px;
+                font-size: 1rem;
+            }
+            .header .block, .three-blocks .block {
+                height: 60px;
+            }
+            .footer .block {
+                height: 50px;
+            }
+        }
+        @media (max-width: 600px) {
+            .header, .three-blocks, .footer {
+                flex-direction: column;
+                gap: 0.5rem;
+                padding: 0.5rem;
+            }
+            .main-block {
+                margin: 0.5rem;
+                height: 80px;
+                font-size: 0.95rem;
+            }
+            .header .block, .three-blocks .block, .footer .block {
+                height: 40px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="block"></div>
+            <div class="block"></div>
+        </div>
+        <div class="main-block"></div>
+        <div class="three-blocks">
+            <div class="block"></div>
+            <div class="block"></div>
+            <div class="block"></div>
+        </div>
+        <div class="footer">
+            <div class="block"></div>
+            <div class="block"></div>
+            <div class="block"></div>
+            <div class="block"></div>
+        </div>
+    </div>
+</body>
+</html>
